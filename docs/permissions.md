@@ -8,7 +8,13 @@ QAdmin 将会话、页面访问和操作权限分别校验。同一个权限码�
 | `users:write` | 新增、编辑、启停和删除用户 |
 | `roles:read` | 查看角色权限和菜单目录 |
 | `roles:write` | 配置和删除角色 |
-| `audit:read` | 查看和导出日志、在运营概览查看最近动态 |
+| `audit:read` | 查看和导出日志、在运营概览查看最近动态、查看登录日志 |
+| `approvals:read` / `approvals:write` | 查看审批队列 / 通过或驳回他人申请 |
+| `announcements:read` / `announcements:write` | 查看公告管理 / 编辑、发布和撤下公告 |
+| `organization:read` / `organization:write` | 查看部门与岗位 / 维护组织并调整成员归属 |
+| `sessions:read` / `sessions:write` | 查看全部会话 / 结束权限范围内的会话 |
+| `navigation:read` / `navigation:write` | 查看菜单配置 / 调整名称、排序和显示 |
+| `operations:read` / `operations:write` | 查看监控和维护记录 / 执行维护任务 |
 
 没有设置 `permission` 的模块仍然要求登录。新增工单等演示操作只作用于当前演示账号的浏览器空间，不等同于真实系统的管理员权限。
 

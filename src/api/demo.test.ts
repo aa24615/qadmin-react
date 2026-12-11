@@ -89,4 +89,40 @@ describe('本地演示接口', () => {
     expect(week.sources.reduce((total, item) => total + item.visits, 0)).toEqual(week.trend.reduce((total, item) => total + item.visits, 0));
     expect(week.enabledUsers).toBeLessThan(week.totalUsers);
   });
+
+  it('串起申请审批、定向公告、会话结束和组织约束', async () => {
+    const { api, storage, clock } = setup();
+    const viewer = await signIn(api, 'viewer');
+    const mine = (await api.getManagement()).myRequests.find(({ stage }) => stage === 'pending');
+    if (!mine) throw new Error('缺少待审批申请');
+    await api.runManagement({ type: 'request.save', input: { title: '补充后的申请', kind: 'access', detail: '需要查看共享资料。' } });
+    await expect(api.runManagement({ type: 'request.review', id: mine.id, outcome: 'approved', note: '' })).rejects.toMatchObject({ status: 403 });
+
+    await signIn(api, 'operator');
+    const queue = (await api.getManagement()).approvals ?? [];
+    expect(queue.some(({ id }) => id === mine.id)).toBe(true);
+    await api.runManagement({ type: 'request.review', id: mine.id, outcome: 'approved', note: '同意开通' });
+    await signIn(api);
+    await api.runManagement({ type: 'announcement.save', input: { title: '仅管理员可见', body: '内部通知', roleIds: ['admin'] } });
+    const announcement = (await api.getManagement()).announcements?.items.find(({ title }) => title === '仅管理员可见');
+    if (!announcement) throw new Error('公告未创建');
+    await api.runManagement({ type: 'announcement.publish', id: announcement.id });
+    await signIn(api, 'viewer');
+    expect((await api.getManagement()).notices.some(({ id }) => id === announcement.id)).toBe(false);
+    await signIn(api);
+    expect((await api.getManagement()).notices.some(({ title }) => title === '仅管理员可见')).toBe(true);
+    expect((await api.getManagement()).approvals?.find(({ id }) => id === mine.id)?.stage).toBe('approved');
+    await expect(api.runManagement({ type: 'navigation.save', rule: { path: '/overview', title: '', hidden: true, order: 1 } })).rejects.toMatchObject({ status: 422 });
+    await api.runManagement({ type: 'navigation.save', rule: { path: '/reports', title: '流量报表', hidden: false, order: 1 } });
+    expect((await api.getSession())?.navigation).toEqual(expect.arrayContaining([expect.objectContaining({ path: '/reports', title: '流量报表' })]));
+
+    const current = (await api.getManagement()).sessions?.find(({ current: active }) => active);
+    if (!current) throw new Error('缺少当前会话');
+    await api.runManagement({ type: 'session.revoke', id: current.id });
+    await expect(api.getManagement()).rejects.toMatchObject({ status: 401 });
+    const restored = createDemoApi(storage, clock);
+    await signIn(restored);
+    await expect(restored.runManagement({ type: 'organization.save', id: 'operations', input: { name: '运营中心', parentId: 'support' } })).rejects.toMatchObject({ status: 422 });
+    expect(viewer.user.username).toBe('viewer');
+  });
 });

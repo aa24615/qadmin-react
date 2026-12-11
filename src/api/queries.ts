@@ -83,3 +83,11 @@ export function useActivity() {
     queryFn: ({ signal }) => api.listActivity(signal),
   });
 }
+
+export function useManagement() {
+  const { user } = useIdentity();
+  return useQuery({
+    queryKey: [...scopedKey(user.id), 'management'],
+    queryFn: ({ signal }) => api.getManagement(signal),
+  });
+}

@@ -21,6 +21,10 @@
 | `PUT` | `/roles/:id` | `roles:write` | `RoleInput` → 更新后的 `Role` |
 | `DELETE` | `/roles/:id` | `roles:write` | 204 |
 | `GET` | `/activity` | `audit:read` | `Activity[]`，最近记录优先 |
+| `GET` | `/management` | 已登录 | `ManagementSnapshot`；各分区按权限返回或为 `null` |
+| `POST` | `/management/actions` | 按操作校验 | `ManagementCommand`，成功返回 204 |
+
+`VITE_API_MANAGEMENT=true` 才会在 HTTP 模式注册管理页面。命令和快照字段见 [`src/api/management-types.ts`](../src/api/management-types.ts)。服务端必须再次校验每个 `type`，不能只信任前端菜单。
 
 ## 会话与组织用户
 

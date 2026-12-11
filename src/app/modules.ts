@@ -7,10 +7,13 @@ import {
   SlidersOutlined, TableOutlined, TeamOutlined, UploadOutlined,
 } from '@ant-design/icons';
 import { matchPath } from 'react-router-dom';
-import { isDemo } from '@/api/client';
+import { isDemo, isManagementEnabled } from '@/api/client';
+import type { NavigationRule } from '@/api/management-types';
+import { fixedNavigation } from '@/core/navigation';
 import { hasPermission, permissions } from '@/core/permissions';
 import type { Permission } from '@/core/permissions';
 import { boardPath, importPath, inboxPath, requestPath, ticketsPath } from '@/examples/paths';
+import { managementModules } from './management-modules';
 
 export const homePath = '/overview';
 export const workspacePath = '/workspace';
@@ -20,8 +23,10 @@ export const auditPath = '/system/audit';
 export const moduleGroups = {
   workspace: '工作空间',
   service: '业务场景',
+  workflow: '审批流程',
   system: '系统管理',
   content: '数据与内容',
+  operations: '安全与运维',
   examples: '界面示例',
   personal: '个人',
 } as const;
@@ -36,6 +41,7 @@ export interface AdminModule {
   permission?: Permission;
   pinned?: boolean;
   demoOnly?: boolean;
+  managed?: boolean;
   hidden?: boolean;
   activeMenu?: string;
 }
@@ -126,16 +132,27 @@ export const modules: readonly AdminModule[] = [
     path: preferencesPath, title: '界面偏好', description: '自定义主题色、导航和表格布局。',
     group: 'personal', icon: SettingOutlined, page: lazy(() => import('@/pages/preferences')),
   },
+  ...managementModules,
 ];
 
-export const enabledModules = modules.filter(({ demoOnly }) => !demoOnly || isDemo);
+export const enabledModules = modules.filter(({ demoOnly, managed }) => (!demoOnly || isDemo) && (!managed || isManagementEnabled));
+const defaultsByPath = new Map(modules.map(({ path }, index) => [path, (index + 1) * 10]));
+export const defaultMenuOrder = (path: string) => defaultsByPath.get(path) ?? 9999;
 
-export function accessibleModules(grants: readonly Permission[]) {
-  return enabledModules.filter(({ permission }) => hasPermission(grants, permission));
+export function accessibleModules(grants: readonly Permission[], rules: readonly NavigationRule[] = []) {
+  const allowed = enabledModules.filter(({ permission }) => hasPermission(grants, permission));
+  if (!isManagementEnabled || rules.length === 0) return allowed;
+  const config = new Map(rules.map((rule) => [rule.path, rule]));
+  return allowed.map((item) => {
+    const rule = config.get(item.path);
+    return rule && !item.hidden && !item.path.includes(':') ? {
+      ...item, title: rule.title || item.title, hidden: !fixedNavigation.has(item.path) && rule.hidden,
+    } : item;
+  }).sort((a, b) => (config.get(a.path)?.order ?? defaultMenuOrder(a.path)) - (config.get(b.path)?.order ?? defaultMenuOrder(b.path)));
 }
 
-export function visibleModules(grants: readonly Permission[]) {
-  return accessibleModules(grants).filter(({ hidden }) => !hidden);
+export function visibleModules(grants: readonly Permission[], rules?: readonly NavigationRule[]) {
+  return accessibleModules(grants, rules).filter(({ hidden }) => !hidden);
 }
 
 export function moduleForPath(path: string) {

@@ -10,14 +10,16 @@ import type { AdminModule } from './modules';
 type Tab = { module: AdminModule; path: string; url: string };
 
 function reconcile(tabs: Tab[], menu: readonly AdminModule[], active: AdminModule | undefined, path: string, url: string): Tab[] {
-  const allowed = new Set(menu.map(({ path }) => path));
+  const allowed = new Map(menu.map((item) => [item.path, item]));
   const entries = new Map<string, Tab>(
     menu.filter((item) => item.pinned).map((item) => [item.path, { module: item, path: item.path, url: item.path }]),
   );
   for (const tab of tabs) {
-    if (allowed.has(tab.module.path)) entries.set(tab.path, tab);
+    const module = allowed.get(tab.module.path);
+    if (module) entries.set(tab.path, { ...tab, module });
   }
-  if (active && allowed.has(active.path)) entries.set(path, { module: active, path, url });
+  const module = active && allowed.get(active.path);
+  if (module) entries.set(path, { module, path, url });
   return [...entries.values()];
 }
 

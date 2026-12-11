@@ -1,3 +1,5 @@
+export const fixedNavigation = new Set(['/overview', '/preferences', '/system/menu-settings']);
+
 export function returnPath(state: unknown, fallback: string) {
   const value = state && typeof state === 'object' && 'from' in state ? state.from : undefined;
   if (

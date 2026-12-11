@@ -1,16 +1,18 @@
-import { hasPermission, normalizePermissions, permissions } from '@/core/permissions';
+import { allPermissions, hasPermission, normalizePermissions, permissions } from '@/core/permissions';
 import type { Permission } from '@/core/permissions';
 import { browserStorage, readJson } from '@/core/storage';
 import type { StoragePort } from '@/core/storage';
 import { demoPassword, sampleDashboard, seedDatabase } from './demo-data';
 import type { DemoDatabase } from './demo-data';
+import { applyManagement, isActiveSession, makeDemoId, managementSnapshot, newBrowserSession, seedManagement } from './demo-management';
+import type { ManagedDatabase } from './demo-management';
 import { ApiError } from './types';
 import type { Activity, AdminApi, Role, RoleInput, Session, User, UserInput } from './types';
 
 export const demoDataKey = 'qadmin.demo.db.v1';
 export const demoSessionKey = 'qadmin.demo.session.v1';
 
-const newId = () => globalThis.crypto?.randomUUID?.() ?? `${Date.now()}-${Math.random().toString(36).slice(2)}`;
+const newId = makeDemoId;
 
 function isDatabase(value: unknown): value is DemoDatabase {
   if (!value || typeof value !== 'object') return false;
@@ -52,25 +54,44 @@ function validateRole(input: RoleInput): RoleInput {
 export function createDemoApi(storage: StoragePort = browserStorage, clock = () => new Date()): AdminApi {
   const persist = (data: DemoDatabase) => storage.setItem(demoDataKey, JSON.stringify(data));
 
-  function readDatabase() {
+  function readDatabase(): ManagedDatabase {
     const saved = readJson(storage, demoDataKey);
-    if (isDatabase(saved)) return saved;
-    const data = seedDatabase(clock());
-    persist(data);
+    const source = (isDatabase(saved) ? saved : seedDatabase(clock())) as DemoDatabase & Partial<ManagedDatabase>;
+    const hasSessions = Array.isArray(source.sessions);
+    const data: ManagedDatabase = { ...source, management: source.management ?? seedManagement(source, clock()), sessions: source.sessions ?? [] };
+    const adminRole = data.roles.find(({ id, locked }) => id === 'admin' && locked);
+    const expandAdmin = adminRole && allPermissions.some((code) => !adminRole.permissions.includes(code));
+    if (expandAdmin) adminRole.permissions = [...allPermissions];
+    if (!hasSessions) {
+      data.sessions = [];
+      const legacyId = storage.getItem(demoSessionKey);
+      if (legacyId && source.users.some(({ id, status }) => id === legacyId && status === 'enabled')) {
+        const login = newBrowserSession(legacyId, clock());
+        data.sessions.push(login);
+        storage.setItem(demoSessionKey, login.token);
+      }
+    }
+    if (!source.management || !hasSessions || expandAdmin) persist(data);
     return data;
   }
 
-  function sessionFor(data: DemoDatabase, id: string | null): Session | null {
+  function sessionFor(data: ManagedDatabase, id: string | null): Session | null {
     const user = data.users.find((item) => item.id === id && item.status === 'enabled');
     const role = user && data.roles.find((item) => item.id === user.roleId);
-    return user && role ? { user, role: roleOption(role), permissions: normalizePermissions(role.permissions) } : null;
+    return user && role ? { user, role: roleOption(role), permissions: normalizePermissions(role.permissions), navigation: data.management.navigation } : null;
   }
 
-  function currentSession(data: DemoDatabase) {
-    return sessionFor(data, storage.getItem(demoSessionKey));
+  function currentLogin(data: ManagedDatabase) {
+    const token = storage.getItem(demoSessionKey);
+    const login = data.sessions.find((item) => item.token === token);
+    return login && isActiveSession(data, login, clock()) ? login : undefined;
   }
 
-  function authorize(data: DemoDatabase, ...required: Permission[]) {
+  function currentSession(data: ManagedDatabase) {
+    return sessionFor(data, currentLogin(data)?.userId ?? null);
+  }
+
+  function authorize(data: ManagedDatabase, ...required: Permission[]) {
     const session = currentSession(data);
     if (!session) throw new ApiError('登录已失效，请重新登录。', 401);
     if (!required.every((permission) => hasPermission(session.permissions, permission))) {
@@ -99,14 +120,22 @@ export function createDemoApi(storage: StoragePort = browserStorage, clock = () 
         commit(data, { actor: user?.username ?? '未知账号', area: 'session', detail: '登录校验未通过', result: 'failure' });
         throw new ApiError('账号或密码不正确，或该账号已被停用。', 401);
       }
+      const previous = currentLogin(data);
+      if (previous) previous.endedAt = clock().toISOString();
+      const login = newBrowserSession(session.user.id, clock());
+      data.sessions.unshift(login);
       commit(data, { actor: session.user.username, area: 'session', detail: '登录 QAdmin', result: 'success' });
-      storage.setItem(demoSessionKey, session.user.id);
+      storage.setItem(demoSessionKey, login.token);
       return session;
     },
     async logout() {
       const data = readDatabase();
       const session = currentSession(data);
-      if (session) commit(data, { actor: session.user.username, area: 'session', detail: '退出 QAdmin', result: 'success' });
+      const login = currentLogin(data);
+      if (session && login) {
+        login.endedAt = clock().toISOString();
+        commit(data, { actor: session.user.username, area: 'session', detail: '退出 QAdmin', result: 'success' });
+      }
       storage.removeItem(demoSessionKey);
     },
     async getDashboard(range) {
@@ -160,6 +189,8 @@ export function createDemoApi(storage: StoragePort = browserStorage, clock = () 
       const role = data.roles.find((item) => item.id === user.roleId);
       if (role) assertGrant(session, role.permissions);
       data.users = data.users.filter((item) => item.id !== id);
+      delete data.management.assignments[id];
+      data.sessions.filter((login) => login.userId === id && !login.endedAt).forEach((login) => { login.endedAt = clock().toISOString(); });
       commit(data, { actor: actor.username, area: 'users', detail: `删除了成员 ${user.name}`, result: 'success' });
     },
     async listRoles() {
@@ -205,6 +236,20 @@ export function createDemoApi(storage: StoragePort = browserStorage, clock = () 
       const data = readDatabase();
       authorize(data, permissions.auditRead);
       return data.activities;
+    },
+    async getManagement() {
+      const data = readDatabase();
+      const actor = authorize(data);
+      const login = currentLogin(data);
+      if (!login) throw new ApiError('登录已失效，请重新登录。', 401);
+      return managementSnapshot(data, actor, login, clock());
+    },
+    async runManagement(command) {
+      const data = readDatabase();
+      const actor = authorize(data);
+      const activity = applyManagement(data, actor, command, clock());
+      if (activity) commit(data, activity);
+      else persist(data);
     },
   };
 }

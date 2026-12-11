@@ -3,11 +3,13 @@ import { Link } from 'react-router-dom';
 import { visibleModules } from '@/app/modules';
 import { useIdentity } from '@/core/identity';
 import { ticketsPath } from '@/examples/paths';
+import { managementPaths } from '@/management/paths';
 import { PanelHeading } from './page';
 
 export function QuickLinks() {
-  const { permissions } = useIdentity();
-  const shortcuts = visibleModules(permissions).filter(({ group, path }) => path === ticketsPath || group === 'personal' || (group === 'system' && path !== '/system/navigation'));
+  const { permissions, navigation } = useIdentity();
+  const paths = [ticketsPath, managementPaths.hub, '/system/users', '/system/roles', '/system/audit', '/preferences'];
+  const shortcuts = visibleModules(permissions, navigation).filter(({ path }) => paths.includes(path));
 
   return (
     <section className="qa-panel qa-quick-panel">

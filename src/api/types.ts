@@ -1,4 +1,5 @@
 import type { Permission } from '@/core/permissions';
+import type { ManagementCommand, ManagementSnapshot, NavigationRule } from './management-types';
 
 export type UserStatus = 'enabled' | 'disabled';
 
@@ -35,6 +36,7 @@ export interface Session {
   user: User;
   role: RoleOption;
   permissions: Permission[];
+  navigation?: NavigationRule[];
 }
 
 export interface Credentials {
@@ -46,6 +48,11 @@ export const activityAreas = {
   session: '会话',
   users: '用户',
   roles: '角色',
+  workflow: '审批',
+  announcement: '公告',
+  organization: '组织',
+  navigation: '菜单',
+  operations: '运维',
 } as const;
 
 export interface Activity {
@@ -80,6 +87,8 @@ export interface AdminApi {
   saveRole(input: RoleInput, id?: string): Promise<Role>;
   deleteRole(id: string): Promise<void>;
   listActivity(signal?: AbortSignal): Promise<Activity[]>;
+  getManagement(signal?: AbortSignal): Promise<ManagementSnapshot>;
+  runManagement(command: ManagementCommand): Promise<void>;
 }
 
 export class ApiError extends Error {

@@ -22,6 +22,7 @@ describe('路由和菜单注册', () => {
     const { enabledModules, moduleForPath } = await import('./modules');
     expect(enabledModules.some(({ demoOnly }) => demoOnly)).toBe(false);
     expect(moduleForPath('/service/tickets/ticket-2')).toBeUndefined();
+    expect(moduleForPath('/management')).toBeUndefined();
     expect(moduleForPath('/reports')).toBeDefined();
     expect(moduleForPath('/system/users')).toBeDefined();
   });

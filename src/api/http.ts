@@ -1,5 +1,6 @@
 import { ApiError } from './types';
 import type { Activity, AdminApi, DashboardData, Role, RoleRow, Session, User, UserDirectory } from './types';
+import type { ManagementSnapshot } from './management-types';
 
 const serverError = (status: number) => {
   if (status === 401) return '登录已失效，请重新登录。';
@@ -76,5 +77,7 @@ export function createHttpApi(baseUrl: string, fetcher: typeof fetch = fetch): A
     }),
     deleteRole: (id) => request<void>(`/roles/${encodeURIComponent(id)}`, { method: 'DELETE' }),
     listActivity: (signal) => request<Activity[]>('/activity', { signal }),
+    getManagement: (signal) => request<ManagementSnapshot>('/management', { signal }),
+    runManagement: (body) => request<void>('/management/actions', { method: 'POST', body }),
   };
 }

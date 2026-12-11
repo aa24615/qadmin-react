@@ -17,13 +17,14 @@ export function ConsoleShell() {
 
 function ConsoleLayout() {
   const { pathname } = useLocation();
-  const { permissions } = useIdentity();
+  const { permissions, navigation } = useIdentity();
   const { settings, update } = usePreferences();
   const [drawer, setDrawer] = useState(false);
   const [command, setCommand] = useState(false);
-  const allowed = useMemo(() => accessibleModules(permissions), [permissions]);
+  const allowed = useMemo(() => accessibleModules(permissions, navigation), [permissions, navigation]);
   const menu = useMemo(() => allowed.filter(({ hidden }) => !hidden), [allowed]);
-  const current = moduleForPath(pathname);
+  const matched = moduleForPath(pathname);
+  const current = allowed.find(({ path }) => path === matched?.path) ?? matched;
 
   useEffect(() => {
     const shortcut = (event: KeyboardEvent) => {

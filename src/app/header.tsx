@@ -1,17 +1,18 @@
 import { App, Avatar, Badge, Breadcrumb, Button, Dropdown, Tooltip } from 'antd';
 import {
   ApartmentOutlined, BellOutlined, DownOutlined, LogoutOutlined, MenuFoldOutlined, MenuUnfoldOutlined,
-  MoonOutlined, SearchOutlined, SettingOutlined, SunOutlined,
+  MoonOutlined, SearchOutlined, SettingOutlined, SunOutlined, UserOutlined,
 } from '@ant-design/icons';
 import { useMutation } from '@tanstack/react-query';
 import { useNavigate } from 'react-router-dom';
-import { api, isDemo } from '@/api/client';
+import { api, isDemo, isManagementEnabled } from '@/api/client';
 import { setSession } from '@/api/queries';
 import { errorMessage } from '@/api/types';
 import { useIdentity } from '@/core/identity';
 import { usePreferences } from '@/core/preferences';
 import { inboxPath } from '@/examples/paths';
 import { useExampleData } from '@/examples/store';
+import { managementPaths } from '@/management/paths';
 import { moduleGroups, preferencesPath } from './modules';
 import type { AdminModule } from './modules';
 
@@ -73,6 +74,7 @@ export function Header({ current, onMenu, onSearch }: { current?: AdminModule; o
           trigger={['click']}
           menu={{
             items: [
+              ...(isManagementEnabled ? [{ key: 'profile', label: '个人中心', icon: <UserOutlined /> }] : []),
               { key: 'preferences', label: '界面偏好', icon: <SettingOutlined /> },
               { type: 'divider' },
               { key: 'logout', label: '退出登录', icon: <LogoutOutlined />, danger: true, disabled: logout.isPending },
@@ -80,6 +82,7 @@ export function Header({ current, onMenu, onSearch }: { current?: AdminModule; o
             onClick: ({ key }) => {
               if (key === 'logout') logout.mutate();
               if (key === 'preferences') void navigate(preferencesPath);
+              if (key === 'profile') void navigate(managementPaths.profile);
             },
           }}
         >

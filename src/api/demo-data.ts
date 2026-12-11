@@ -5,8 +5,8 @@ export const demoPassword = 'qadmin123';
 
 export const demoAccounts = [
   { username: 'admin', label: '管理员', access: '完整的管理和配置权限' },
-  { username: 'operator', label: '运营员', access: '默认只读用户和日志' },
-  { username: 'viewer', label: '访客', access: '默认仅开放概览和工作台' },
+  { username: 'operator', label: '运营员', access: '只读用户和日志，可处理审批' },
+  { username: 'viewer', label: '访客', access: '使用工作台、个人申请和公告' },
 ] as const;
 
 export interface DemoDatabase {
@@ -21,7 +21,7 @@ export function seedDatabase(now: Date): DemoDatabase {
     new Date(now.getTime() - (days * 24 * 60 + minutes) * 60_000).toISOString();
   const roles: Role[] = [
     { id: 'admin', name: '管理员', description: '管理用户、角色及系统活动。', permissions: allPermissions, locked: true },
-    { id: 'operator', name: '运营员', description: '查看成员和操作记录。', permissions: [permissions.usersRead, permissions.auditRead], locked: false },
+    { id: 'operator', name: '运营员', description: '查看成员和操作记录，处理其他人的申请。', permissions: [permissions.usersRead, permissions.auditRead, permissions.approvalsRead, permissions.approvalsWrite], locked: false },
     { id: 'viewer', name: '访客', description: '访问概览和个人工作区。', permissions: [], locked: false },
   ];
   const members: [string, string, string, User['status']][] = [
