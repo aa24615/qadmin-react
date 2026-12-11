@@ -25,7 +25,7 @@ QAdmin 把登录、菜单、权限、审批、组织和运维放在同一套界�
 
 ## 界面
 
-登录页左侧是品牌区，右侧直接选身份。进入后，左侧按工作空间、业务、审批、系统、内容和运维分组；顶部保留搜索、公告入口、主题和账户菜单。
+登录页左侧是品牌区，右侧直接选身份。进入后默认左侧导航，也可以在界面偏好里改成顶栏或混合布局。顶部保留搜索、公告入口、主题、内容全屏、锁屏和账户菜单。
 
 ![登录页：左侧品牌区，右侧可选择管理员、运营员或访客](docs/images/login.png)
 
@@ -58,7 +58,7 @@ QAdmin 把登录、菜单、权限、审批、组织和运维放在同一套界�
 | 审批流程 | `/workflow/requests`、`/workflow/review` | 演示模式内置；HTTP 模式要设置 `VITE_API_MANAGEMENT=true` |
 | 系统管理 | `/system/users`、`/system/roles`、`/system/organization` | 用户和角色走统一接口；部门和岗位属于扩展管理接口 |
 | 安全运维 | `/system/sessions`、`/operations/health`、`/operations/jobs` | 扩展管理接口。结束会话后，下一次请求会要求重新登录 |
-| 个人 | `/profile`、`/preferences` | 资料走管理接口；主题和布局保存在这台浏览器 |
+| 个人 | `/profile`、`/preferences`、`/result` | 资料走管理接口；主题、布局、水印和用户表显示保存在这台浏览器 |
 
 ## 许可
 

@@ -19,7 +19,7 @@ export function DirectorySearch({ value, onChange, label }: { value: string; onC
 }
 
 export function DirectoryTable<Row extends { id: string }>({
-  rows, columns, pagination, rowSelection, width = 780, empty = '没有符合条件的记录',
+  rows, columns, pagination, rowSelection, width = 780, empty = '没有符合条件的记录', size,
 }: {
   rows: Row[];
   columns: TableColumnsType<Row>;
@@ -27,6 +27,7 @@ export function DirectoryTable<Row extends { id: string }>({
   rowSelection?: TableProps<Row>['rowSelection'];
   width?: number;
   empty?: string;
+  size?: 'middle' | 'small';
 }) {
   const { settings } = usePreferences();
   return (
@@ -34,7 +35,7 @@ export function DirectoryTable<Row extends { id: string }>({
       rowKey="id"
       columns={columns}
       dataSource={rows}
-      size={settings.denseTables ? 'small' : 'middle'}
+      size={size ?? (settings.denseTables ? 'small' : 'middle')}
       scroll={{ x: width }}
       pagination={pagination}
       rowSelection={rowSelection}

@@ -27,8 +27,13 @@ describe('框架工具', () => {
 
   it('保留有效的旧偏好，为缺失和无效值使用默认项', () => {
     expect(sanitizePreferences({ scheme: 'dark', palette: '__proto__', showTabs: false, compactNav: 'no' }))
-      .toEqual({ scheme: 'dark', palette: 'blue', compactNav: false, showTabs: false, denseTables: false });
+      .toEqual({
+        scheme: 'dark', palette: 'blue', layout: 'side', compactNav: false, showTabs: false,
+        denseTables: false, showFooter: true, showWatermark: false,
+      });
     expect(sanitizePreferences({ palette: ['teal'] }).palette).toBe('blue');
-    expect(sanitizePreferences({ palette: 'teal' }).palette).toBe('teal');
+    expect(sanitizePreferences({ palette: 'teal', layout: 'mix', showFooter: false, showWatermark: true }))
+      .toMatchObject({ palette: 'teal', layout: 'mix', showFooter: false, showWatermark: true });
+    expect(sanitizePreferences({ layout: 'horizontal' }).layout).toBe('side');
   });
 });

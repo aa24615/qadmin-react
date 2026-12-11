@@ -8,35 +8,53 @@ export const palettes = {
   teal: { label: '松石青', color: '#087e75', darkText: '#92c6c2' },
 } as const;
 
+export const layouts = {
+  side: '侧栏',
+  top: '顶栏',
+  mix: '混合',
+} as const;
+
 export type Scheme = 'light' | 'dark' | 'system';
 export type Palette = keyof typeof palettes;
+export type LayoutMode = keyof typeof layouts;
 export interface Preferences {
   scheme: Scheme;
   palette: Palette;
+  layout: LayoutMode;
   compactNav: boolean;
   showTabs: boolean;
   denseTables: boolean;
+  showFooter: boolean;
+  showWatermark: boolean;
 }
 
 export const defaults: Preferences = {
   scheme: 'light',
   palette: 'blue',
+  layout: 'side',
   compactNav: false,
   showTabs: true,
   denseTables: false,
+  showFooter: true,
+  showWatermark: false,
 };
 
 const storageKey = 'qadmin.preferences.v1';
 
+const flag = (value: unknown, fallback: boolean) => (typeof value === 'boolean' ? value : fallback);
+
 export function sanitizePreferences(input: unknown): Preferences {
   if (!input || typeof input !== 'object') return { ...defaults };
-  const { scheme, palette, compactNav, showTabs, denseTables } = input as Partial<Preferences>;
+  const source = input as Partial<Preferences>;
   return {
-    scheme: scheme === 'dark' || scheme === 'system' ? scheme : defaults.scheme,
-    palette: typeof palette === 'string' && Object.hasOwn(palettes, palette) ? palette : defaults.palette,
-    compactNav: typeof compactNav === 'boolean' ? compactNav : defaults.compactNav,
-    showTabs: typeof showTabs === 'boolean' ? showTabs : defaults.showTabs,
-    denseTables: typeof denseTables === 'boolean' ? denseTables : defaults.denseTables,
+    scheme: source.scheme === 'dark' || source.scheme === 'system' ? source.scheme : defaults.scheme,
+    palette: typeof source.palette === 'string' && Object.hasOwn(palettes, source.palette) ? source.palette : defaults.palette,
+    layout: source.layout === 'top' || source.layout === 'mix' ? source.layout : defaults.layout,
+    compactNav: flag(source.compactNav, defaults.compactNav),
+    showTabs: flag(source.showTabs, defaults.showTabs),
+    denseTables: flag(source.denseTables, defaults.denseTables),
+    showFooter: flag(source.showFooter, defaults.showFooter),
+    showWatermark: flag(source.showWatermark, defaults.showWatermark),
   };
 }
 

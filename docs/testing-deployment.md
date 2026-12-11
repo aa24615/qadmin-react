@@ -18,7 +18,7 @@
 
 单元测试覆盖会话隔离、权限授予、CRUD、HTTP 请求和取消、CSV 导出、工单规则、组织树和导入验证。添加逻辑测试时，可使用 [本地接口测试](../src/api/demo.test.ts) 的隔离存储，或使用固定时间调用 [`seedExamples`](../src/examples/model.ts)。
 
-[Playwright 配置](../playwright.config.ts)在 `127.0.0.1:4176` 启动独立的 `.qadmin-e2e` 构建，强制演示模式，不连接业务后端。测试覆盖登录、只读访问、用户操作、CSV 导出、移动导航、偏好、工单、文件和报表。执行单个用例可用 `pnpm test:e2e --grep '分步校验'`；失败的上下文和 trace 位于 `test-results/`。
+[Playwright 配置](../playwright.config.ts)在 `127.0.0.1:4176` 启动独立的 `.qadmin-e2e` 构建，强制演示模式，不连接业务后端。测试覆盖登录、只读访问、用户操作、CSV 导出、移动导航、偏好、导航布局、标签、锁屏、工单、文件和报表。执行单个用例可用 `pnpm test:e2e --grep '分步校验'`；失败的上下文和 trace 位于 `test-results/`。
 
 接口、权限或路由改动应至少包含一次成功、一次权限拒绝或失败分支。测试账号、数据与真实环境隔离。
 

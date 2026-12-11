@@ -58,7 +58,9 @@ export default function ResourcesPage() {
 
 ## 主题与样式
 
-在 [`src/core/preferences.tsx`](../src/core/preferences.tsx) 集中维护可持久化的主题偏好；在 [`src/app/providers.tsx`](../src/app/providers.tsx) 设置 Ant Design token。自定义布局使用 [`src/styles/base.css`](../src/styles/base.css) 中的 `--qa-panel`、`--qa-text`、`--qa-muted`、`--qa-border` 和 `--qa-accent`，避免把浅色颜色写死到业务组件。
+在 [`src/core/preferences.tsx`](../src/core/preferences.tsx) 集中维护可持久化的主题和布局偏好；在 [`src/app/providers.tsx`](../src/app/providers.tsx) 设置 Ant Design token。自定义布局使用 [`src/styles/base.css`](../src/styles/base.css) 中的 `--qa-panel`、`--qa-text`、`--qa-muted`、`--qa-border` 和 `--qa-accent`，避免把浅色颜色写死到业务组件。
+
+某个列表如果要单独记住列显示和密度，使用 [`src/core/table-view.ts`](../src/core/table-view.ts)。存储键是 `qadmin.table.<标识>.v1`，标识只含小写字母、数字和连字符。用户管理是目前接入的列表；其他表仍跟随偏好里的「紧凑表格」。
 
 `--qa-accent` 用于主色，`--qa-accent-text` 用于高亮文字并随明暗模式调整。Logo、横幅和插画使用 `--qa-brand-*` 色阶，品牌标签使用 `.qa-brand-tag`。成功、警告和失败等状态保留各自的语义颜色。
 

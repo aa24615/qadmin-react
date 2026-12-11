@@ -1,7 +1,7 @@
 import { useState } from 'react';
-import { App, Avatar, Button, Drawer, Form, Input, Popconfirm, Select, Space, Tag } from 'antd';
+import { App, Avatar, Button, Checkbox, Drawer, Form, Input, Popconfirm, Popover, Segmented, Select, Space, Tag } from 'antd';
 import type { TableColumnsType } from 'antd';
-import { PlusOutlined, ReloadOutlined } from '@ant-design/icons';
+import { PlusOutlined, ReloadOutlined, SettingOutlined } from '@ant-design/icons';
 import { useMutation } from '@tanstack/react-query';
 import { api } from '@/api/client';
 import { useRefreshConsole, useUsers } from '@/api/queries';
@@ -13,11 +13,63 @@ import { formatDateTime, matchKeyword } from '@/core/format';
 import { useCan, useIdentity } from '@/core/identity';
 import { useListUrl } from '@/core/list-url';
 import { permissions } from '@/core/permissions';
+import { usePreferences } from '@/core/preferences';
+import { readTableView, writeTableView } from '@/core/table-view';
+import type { TableDensity, TableView } from '@/core/table-view';
 
 const statuses: { value: UserStatus; label: string }[] = [
   { value: 'enabled', label: '已启用' },
   { value: 'disabled', label: '已停用' },
 ];
+
+const userColumns = [
+  { key: 'member', label: '成员' },
+  { key: 'email', label: '邮箱' },
+  { key: 'role', label: '所属角色' },
+  { key: 'status', label: '状态' },
+  { key: 'createdAt', label: '创建时间' },
+] as const;
+
+const userColumnKeys = userColumns.map((column) => column.key);
+
+function UserTableTools({ density, hidden, onChange }: { density: TableDensity; hidden: ReadonlySet<string>; onChange: (next: TableView) => void }) {
+  const visible = userColumns.filter((column) => !hidden.has(column.key)).length;
+  return (
+    <>
+      <Popover
+        trigger="click"
+        title="显示列"
+        content={(
+          <div className="qa-column-picker" role="group" aria-label="显示列">
+            {userColumns.map((column) => (
+              <Checkbox
+                key={column.key}
+                checked={!hidden.has(column.key)}
+                disabled={visible <= 1 && !hidden.has(column.key)}
+                onChange={(event) => {
+                  const next = new Set(hidden);
+                  if (event.target.checked) next.delete(column.key);
+                  else next.add(column.key);
+                  onChange({ density, hidden: userColumns.filter((item) => next.has(item.key)).map((item) => item.key) });
+                }}
+              >
+                {column.label}
+              </Checkbox>
+            ))}
+          </div>
+        )}
+      >
+        <Button icon={<SettingOutlined />}>列显示</Button>
+      </Popover>
+      <Segmented<TableDensity>
+        aria-label="表格密度"
+        value={density}
+        options={[{ value: 'middle', label: '标准' }, { value: 'small', label: '紧凑' }]}
+        onChange={(next) => onChange({ density: next, hidden: [...hidden] })}
+      />
+    </>
+  );
+}
 
 function UserEditor({ user, roles, onClose }: { user?: User; roles: UserDirectory['roleOptions']; onClose: () => void }) {
   const [form] = Form.useForm<UserInput>();
@@ -75,7 +127,15 @@ export default function UsersPage() {
   const { message } = App.useApp();
   const refresh = useRefreshConsole();
   const { params, keyword, filter, pagination } = useListUrl();
+  const { settings } = usePreferences();
   const [editor, setEditor] = useState<{ user?: User } | null>(null);
+  const [tableView, setTableView] = useState(() => readTableView('users', userColumnKeys));
+  const density = tableView?.density ?? (settings.denseTables ? 'small' : 'middle');
+  const hidden = new Set(tableView?.hidden ?? []);
+  function saveTableView(next: TableView) {
+    writeTableView('users', next, userColumnKeys);
+    setTableView(next);
+  }
   const remove = useMutation({
     mutationFn: api.deleteUser,
     onSuccess: async () => { void message.success('成员已删除'); await refresh(); },
@@ -92,10 +152,10 @@ export default function UsersPage() {
   ));
 
   const columns: TableColumnsType<User> = [
-    { title: '成员', key: 'name', width: 194, render: (_, item) => (
+    { title: '成员', key: 'member', width: 194, render: (_, item) => (
       <div className="qa-user-cell"><Avatar className="qa-avatar" size={34}>{Array.from(item.name)[0] ?? 'Q'}</Avatar><span><strong>{item.name}</strong><small>@{item.username}</small></span></div>
     ) },
-    { title: '邮箱', dataIndex: 'email', width: 210, ellipsis: true },
+    { title: '邮箱', key: 'email', dataIndex: 'email', width: 210, ellipsis: true },
     { title: '所属角色', key: 'role', width: 126, render: (_, item) => <Tag className={item.roleId === 'admin' ? 'qa-brand-tag' : undefined} variant="filled">{roleById.get(item.roleId)?.name ?? '未知角色'}</Tag> },
     { title: '状态', key: 'status', width: 100, render: (_, item) => <Tag color={item.status === 'enabled' ? 'green' : 'default'} variant="filled">{item.status === 'enabled' ? '已启用' : '已停用'}</Tag> },
     { title: '创建时间', key: 'createdAt', width: 160, render: (_, item) => formatDateTime(item.createdAt) },
@@ -121,10 +181,12 @@ export default function UsersPage() {
         </Space>
       ),
   });
+  const shown = columns.filter((column) => column.key === 'actions' || !hidden.has(String(column.key)));
+  const tableWidth = shown.reduce((total, column) => total + (typeof column.width === 'number' ? column.width : 120), 0);
 
   return (
     <div className="qa-page">
-      <PageHeading title="用户管理" description="维护成员账号、所属角色和启用状态。" actions={
+      <PageHeading title="用户管理" description="维护成员账号、所属角色和启用状态。列显示和表格密度会记在这台浏览器。" actions={
         editable && <Button type="primary" icon={<PlusOutlined />} disabled={!roles.some(({ assignable }) => assignable)} onClick={() => setEditor({})}>新增用户</Button>
       } />
       {query.isPending && <div className="qa-panel"><Loading /></div>}
@@ -135,9 +197,10 @@ export default function UsersPage() {
             <DirectorySearch label="搜索姓名、账号或邮箱" value={keyword} onChange={(q) => filter({ q })} />
             <Select className="qa-directory-filter" aria-label="筛选角色" placeholder="全部角色" allowClear value={roleFilter} options={roles.map(({ id, name }) => ({ value: id, label: name }))} onChange={(role) => filter({ role })} />
             <Select className="qa-directory-filter" aria-label="筛选状态" placeholder="全部状态" allowClear value={statusFilter} options={statuses} onChange={(status) => filter({ status })} />
+            <UserTableTools density={density} hidden={hidden} onChange={saveTableView} />
             <Button icon={<ReloadOutlined />} onClick={() => filter({ q: undefined, role: undefined, status: undefined })}>重置</Button>
           </div>
-          <DirectoryTable rows={users} columns={columns} pagination={pagination(users.length)} width={editable ? 918 : 790} empty="没有符合条件的用户" />
+          <DirectoryTable rows={users} columns={shown} pagination={pagination(users.length)} size={density} width={tableWidth} empty="没有符合条件的用户" />
         </section>
       )}
       {editor && editable && <UserEditor user={editor.user} roles={roles} onClose={() => setEditor(null)} />}

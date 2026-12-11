@@ -1,7 +1,7 @@
 import { lazy } from 'react';
 import type { ComponentType, LazyExoticComponent } from 'react';
 import {
-  ApartmentOutlined, AppstoreOutlined, BarChartOutlined, BellOutlined, CalendarOutlined,
+  ApartmentOutlined, AppstoreOutlined, BarChartOutlined, BellOutlined, CalendarOutlined, CheckCircleOutlined,
   DashboardOutlined, DatabaseOutlined, ExceptionOutlined, FileSearchOutlined, FolderOpenOutlined,
   FormOutlined, OrderedListOutlined, ProfileOutlined, SafetyCertificateOutlined, SettingOutlined,
   SlidersOutlined, TableOutlined, TeamOutlined, UploadOutlined,
@@ -18,6 +18,7 @@ import { managementModules } from './management-modules';
 export const homePath = '/overview';
 export const workspacePath = '/workspace';
 export const preferencesPath = '/preferences';
+export const resultPath = '/result';
 export const auditPath = '/system/audit';
 
 export const moduleGroups = {
@@ -129,7 +130,11 @@ export const modules: readonly AdminModule[] = [
     group: 'examples', icon: ExceptionOutlined, demoOnly: true, page: lazy(() => import('@/pages/feedback')),
   },
   {
-    path: preferencesPath, title: '界面偏好', description: '自定义主题色、导航和表格布局。',
+    path: resultPath, title: '操作结果', description: '查看一次操作完成后的说明，并前往下一步。',
+    group: 'personal', icon: CheckCircleOutlined, page: lazy(() => import('@/pages/result')),
+  },
+  {
+    path: preferencesPath, title: '界面偏好', description: '自定义主题色、导航布局、页脚和水印。',
     group: 'personal', icon: SettingOutlined, page: lazy(() => import('@/pages/preferences')),
   },
   ...managementModules,

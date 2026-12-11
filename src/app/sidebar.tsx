@@ -2,17 +2,14 @@ import { NavLink } from 'react-router-dom';
 import { ApiOutlined, ExperimentOutlined } from '@ant-design/icons';
 import { Brand } from '@/components/brand';
 import { isDemo } from '@/api/client';
-import { homePath, moduleGroups } from './modules';
+import { menuGroups } from './nav-groups';
+import { homePath } from './modules';
 import type { AdminModule } from './modules';
 
 export function Sidebar({ menu, compact, activeMenu, onNavigate }: {
   menu: readonly AdminModule[]; compact: boolean; activeMenu?: string; onNavigate?: () => void;
 }) {
-  const grouped = Object.entries(moduleGroups).map(([key, label]) => ({
-    key,
-    label,
-    items: menu.filter((item) => item.group === key),
-  })).filter((group) => group.items.length > 0);
+  const grouped = menuGroups(menu);
 
   return (
     <div className={`qa-sidebar ${compact ? 'qa-sidebar-compact' : ''}`}>
