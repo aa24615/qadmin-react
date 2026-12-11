@@ -56,6 +56,8 @@ export default function ResourcesPage() {
 
 在 [`src/core/preferences.tsx`](../src/core/preferences.tsx) 集中维护可持久化的主题偏好；在 [`src/app/providers.tsx`](../src/app/providers.tsx) 设置 Ant Design token。自定义布局使用 [`src/styles/base.css`](../src/styles/base.css) 中的 `--qa-panel`、`--qa-text`、`--qa-muted`、`--qa-border` 和 `--qa-accent`，避免把浅色颜色写死到业务组件。
 
+`--qa-accent` 用于主色，`--qa-accent-text` 用于高亮文字并随明暗模式调整。Logo、横幅和插画使用 `--qa-brand-*` 色阶，品牌标签使用 `.qa-brand-tag`。成功、警告和失败等状态保留各自的语义颜色。
+
 用共享的 `.qa-page`、`.qa-panel` 和 `.qa-inline-actions` 组织间距，在窄屏测试长标题、筛选器、表格和抽屉。Ant Design 的 `Form`、`Table`、`Drawer`、`Modal` 等已由根 Provider 设置主题和中文语言包。
 
 ## 交付检查

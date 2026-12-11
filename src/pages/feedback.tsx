@@ -38,7 +38,7 @@ export default function FeedbackPage() {
             <Button onClick={() => setModal(true)}>打开确认弹窗</Button>
             <Button onClick={() => setDrawer(true)}>打开详情抽屉</Button>
           </div>
-          <p>本次确认次数 <Tag color="blue" variant="filled">{confirmed}</Tag></p>
+          <p>本次确认次数 <Tag className="qa-brand-tag" variant="filled">{confirmed}</Tag></p>
         </section>
       </div>
       <section className="qa-panel qa-example-panel">

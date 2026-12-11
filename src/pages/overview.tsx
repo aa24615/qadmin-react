@@ -160,7 +160,7 @@ export default function OverviewPage() {
       <PageHeading
         title="运营概览"
         description="查看系统运行指标和工作空间的最新动态。"
-        actions={<>{isDemo && <Tag color="blue" variant="filled">演示数据</Tag>}<Segmented<DashboardRange> aria-label="指标时间范围" options={[{ value: 7, label: '近 7 天' }, { value: 30, label: '近 30 天' }]} value={range} onChange={setRange} /></>}
+        actions={<>{isDemo && <Tag className="qa-brand-tag" variant="filled">演示数据</Tag>}<Segmented<DashboardRange> aria-label="指标时间范围" options={[{ value: 7, label: '近 7 天' }, { value: 30, label: '近 30 天' }]} value={range} onChange={setRange} /></>}
       />
       <section className="qa-overview-banner">
         <OrbitArt className="qa-banner-art" />

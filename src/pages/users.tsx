@@ -96,7 +96,7 @@ export default function UsersPage() {
       <div className="qa-user-cell"><Avatar className="qa-avatar" size={34}>{Array.from(item.name)[0] ?? 'Q'}</Avatar><span><strong>{item.name}</strong><small>@{item.username}</small></span></div>
     ) },
     { title: '邮箱', dataIndex: 'email', width: 210, ellipsis: true },
-    { title: '所属角色', key: 'role', width: 126, render: (_, item) => <Tag color={item.roleId === 'admin' ? 'blue' : 'default'} variant="filled">{roleById.get(item.roleId)?.name ?? '未知角色'}</Tag> },
+    { title: '所属角色', key: 'role', width: 126, render: (_, item) => <Tag className={item.roleId === 'admin' ? 'qa-brand-tag' : undefined} variant="filled">{roleById.get(item.roleId)?.name ?? '未知角色'}</Tag> },
     { title: '状态', key: 'status', width: 100, render: (_, item) => <Tag color={item.status === 'enabled' ? 'green' : 'default'} variant="filled">{item.status === 'enabled' ? '已启用' : '已停用'}</Tag> },
     { title: '创建时间', key: 'createdAt', width: 160, render: (_, item) => formatDateTime(item.createdAt) },
   ];

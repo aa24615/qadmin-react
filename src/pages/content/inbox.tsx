@@ -40,7 +40,7 @@ export default function InboxPage() {
               <button type="button" className="qa-notice-button qa-stack-label" onClick={() => readOne(item.id)}>
                 <strong>{item.title}</strong><small>{item.detail}</small>
               </button>
-              {!item.read && <Tag color="blue" variant="filled">未读</Tag>}
+              {!item.read && <Tag className="qa-brand-tag" variant="filled">未读</Tag>}
               <time className="qa-notice-time qa-muted" dateTime={item.at}>{formatDateTime(item.at)}</time>
             </li>)}
           </ul>

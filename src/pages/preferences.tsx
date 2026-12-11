@@ -27,8 +27,8 @@ export default function PreferencesPage() {
             <Segmented<Scheme> aria-label="主题模式" options={schemes} value={settings.scheme} onChange={(scheme) => update({ scheme })} />
           } />
           <div className="qa-palette-row">
-            <strong>品牌色</strong>
-            <div className="qa-palette-options">
+            <strong id="qa-palette-label">品牌色</strong>
+            <div className="qa-palette-options" role="group" aria-labelledby="qa-palette-label">
               {(Object.entries(palettes) as [Palette, typeof palettes[Palette]][]).map(([palette, { label, color }]) => (
                 <button key={palette} type="button" className="qa-palette-button" aria-pressed={settings.palette === palette} onClick={() => update({ palette })}>
                   <span className="qa-palette-swatch" style={{ backgroundColor: color }}>{settings.palette === palette && <CheckOutlined />}</span>
@@ -37,7 +37,7 @@ export default function PreferencesPage() {
               ))}
             </div>
           </div>
-          <div className="qa-theme-preview"><Tag color="blue" variant="filled">{dark ? '深色模式' : '浅色模式'}</Tag><Button type="primary" tabIndex={-1} aria-hidden="true" style={{ pointerEvents: 'none' }}>主色预览</Button></div>
+          <div className="qa-theme-preview"><Tag className="qa-brand-tag" variant="filled">{dark ? '深色模式' : '浅色模式'}</Tag><Button type="primary" tabIndex={-1} aria-hidden="true" style={{ pointerEvents: 'none' }}>主色预览</Button></div>
         </section>
         <section className="qa-panel qa-preferences-panel">
           <PanelHeading title="布局" description="调整导航与列表的信息密度。" />

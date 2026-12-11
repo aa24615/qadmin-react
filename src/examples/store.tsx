@@ -70,5 +70,5 @@ export function useExampleData() {
 }
 
 export function ExampleTag() {
-  return <Tag color="blue" variant="filled" icon={<ExperimentOutlined />}>本地示例</Tag>;
+  return <Tag className="qa-brand-tag" variant="filled" icon={<ExperimentOutlined />}>本地示例</Tag>;
 }

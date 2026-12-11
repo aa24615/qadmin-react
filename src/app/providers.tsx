@@ -11,12 +11,13 @@ import { palettes, PreferencesProvider, usePreferences } from '@/core/preference
 
 function ThemedApp({ children }: { children: ReactNode }) {
   const { dark, settings } = usePreferences();
-  const color = palettes[settings.palette].color;
+  const { color, darkText } = palettes[settings.palette];
+  const accentText = dark ? darkText : color;
   const config = useMemo<ThemeConfig>(() => ({
     algorithm: dark ? theme.darkAlgorithm : theme.defaultAlgorithm,
     token: {
       colorPrimary: color,
-      colorLink: dark ? '#8bb4ff' : color,
+      colorLink: accentText,
       colorBgLayout: dark ? '#101722' : '#f3f6fb',
       colorBgContainer: dark ? '#172231' : '#ffffff',
       colorBgElevated: dark ? '#1d2939' : '#ffffff',
@@ -31,13 +32,14 @@ function ThemedApp({ children }: { children: ReactNode }) {
       Table: { headerBg: dark ? '#1c293b' : '#f7f9fd', headerSplitColor: 'transparent' },
       Segmented: { trackPadding: 4 },
     },
-  }), [color, dark]);
+  }), [accentText, color, dark]);
 
   useLayoutEffect(() => {
     const root = document.documentElement;
     root.dataset.qaTheme = dark ? 'dark' : 'light';
     root.style.setProperty('--qa-accent', color);
-  }, [color, dark]);
+    root.style.setProperty('--qa-accent-text', accentText);
+  }, [accentText, color, dark]);
 
   useEffect(() => {
     if (!isDemo) return;

@@ -24,7 +24,7 @@ export default function NavigationPage() {
     { title: '分组', key: 'group', width: 105, render: (_, item) => moduleGroups[item.group] },
     { title: '页面路径', dataIndex: 'path', width: 180, render: (path: string) => <code>{path}</code> },
     { title: '查看权限', key: 'permission', width: 115, render: (_, item) => item.permission ? <code>{item.permission}</code> : '登录后开放' },
-    { title: '菜单显示', key: 'visibility', width: 105, render: (_, item) => <Tag color={item.hidden ? 'default' : 'blue'} variant="filled">{item.hidden ? '隐藏' : '显示'}</Tag> },
+    { title: '菜单显示', key: 'visibility', width: 105, render: (_, item) => <Tag className={item.hidden ? undefined : 'qa-brand-tag'} variant="filled">{item.hidden ? '隐藏' : '显示'}</Tag> },
     { title: '当前可访问', key: 'action', width: 110, render: (_, item) => hasPermission(permissions, item.permission)
       ? item.path.includes(':') ? '需页面参数' : <Link className="qa-text-link" to={item.path}>打开页面</Link>
       : <Tag color="orange" variant="filled">无权限</Tag> },

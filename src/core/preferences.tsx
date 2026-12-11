@@ -3,9 +3,9 @@ import type { ReactNode } from 'react';
 import { browserStorage, readJson } from './storage';
 
 export const palettes = {
-  blue: { label: '海屿蓝', color: '#245eea' },
-  violet: { label: '暮云紫', color: '#7547dd' },
-  teal: { label: '松石青', color: '#087e75' },
+  blue: { label: '海屿蓝', color: '#245eea', darkText: '#9fb8f6' },
+  violet: { label: '暮云紫', color: '#7547dd', darkText: '#c2aef0' },
+  teal: { label: '松石青', color: '#087e75', darkText: '#92c6c2' },
 } as const;
 
 export type Scheme = 'light' | 'dark' | 'system';
@@ -33,7 +33,7 @@ export function sanitizePreferences(input: unknown): Preferences {
   const { scheme, palette, compactNav, showTabs, denseTables } = input as Partial<Preferences>;
   return {
     scheme: scheme === 'dark' || scheme === 'system' ? scheme : defaults.scheme,
-    palette: palette && Object.hasOwn(palettes, palette) ? palette : defaults.palette,
+    palette: typeof palette === 'string' && Object.hasOwn(palettes, palette) ? palette : defaults.palette,
     compactNav: typeof compactNav === 'boolean' ? compactNav : defaults.compactNav,
     showTabs: typeof showTabs === 'boolean' ? showTabs : defaults.showTabs,
     denseTables: typeof denseTables === 'boolean' ? denseTables : defaults.denseTables,

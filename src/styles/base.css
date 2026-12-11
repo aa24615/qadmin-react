@@ -12,6 +12,12 @@
   --qa-focus: color-mix(in srgb, var(--qa-accent) 78%, #fff);
   --qa-accent-text: var(--qa-accent);
   --qa-tint: color-mix(in srgb, var(--qa-accent) 9%, var(--qa-panel));
+  --qa-brand-depth: color-mix(in srgb, var(--qa-accent) 26%, #0a162b);
+  --qa-brand-base: color-mix(in srgb, var(--qa-accent) 62%, #0a162b);
+  --qa-brand-glow: color-mix(in srgb, var(--qa-accent) 88%, #0a162b);
+  --qa-brand-lift: color-mix(in srgb, var(--qa-accent) 75%, #fff);
+  --qa-brand-line: color-mix(in srgb, var(--qa-accent) 43%, #fff);
+  --qa-brand-wash: color-mix(in srgb, var(--qa-accent) 17%, #fff);
   --qa-shadow: 0 2px 6px #20396506;
   --qa-green: #087c61;
   --qa-red: #b54048;
@@ -61,7 +67,8 @@ button { cursor: pointer; }
 .qa-text-link { color: var(--qa-accent-text); font-size: 13px; font-weight: 620; white-space: nowrap; text-decoration: none; }
 .qa-text-link:hover { text-decoration: underline; }
 .qa-avatar.ant-avatar { background: var(--qa-tint); color: var(--qa-accent-text); font-weight: 700; flex-shrink: 0; }
-.qa-overline { display: inline-flex; align-items: center; gap: 8px; width: max-content; color: #d3e6ff; font-size: 10px; font-weight: 750; letter-spacing: .19em; }
+.qa-brand-tag.ant-tag { color: var(--qa-accent-text); background: var(--qa-tint); }
+.qa-overline { display: inline-flex; align-items: center; gap: 8px; width: max-content; color: var(--qa-brand-wash); font-size: 10px; font-weight: 750; letter-spacing: .19em; }
 .qa-overline span, .qa-login-aside-caption > span { width: 7px; height: 7px; border-radius: 50%; background: #7ef0df; box-shadow: 0 0 12px #80f5e797; }
 
 @media (max-width: 620px) {

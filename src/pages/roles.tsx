@@ -94,7 +94,7 @@ export default function RolesPage() {
       title: '已授权模块', key: 'permissions', width: 230, render: (_, item) => (
         <Space size={[0, 5]} wrap>
           {permissionGroups.filter(({ read }) => item.permissions.includes(read)).map(({ label, read, write }) => (
-            <Tag color={write && item.permissions.includes(write) ? 'blue' : 'default'} variant="filled" key={read}>{label}{write && item.permissions.includes(write) ? ' · 管理' : ' · 查看'}</Tag>
+            <Tag className={write && item.permissions.includes(write) ? 'qa-brand-tag' : undefined} variant="filled" key={read}>{label}{write && item.permissions.includes(write) ? ' · 管理' : ' · 查看'}</Tag>
           ))}
           {item.permissions.length === 0 && <span className="qa-muted">仅基础访问</span>}
         </Space>

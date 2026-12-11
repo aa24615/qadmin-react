@@ -110,6 +110,59 @@ test('未登录深链、只读角色与 403/404', async ({ page }) => {
   await expect(heading(page, '最近动态')).toHaveCount(0);
 });
 
+test('品牌色实时应用到组件、Logo 和横幅，并在深色模式刷新后保留', async ({ page }) => {
+  await page.goto('/');
+  await expect(heading(page, '登录后台')).toBeVisible();
+  const loginAside = page.locator('.qa-login-aside');
+  const blueLogin = await loginAside.evaluate((element) => getComputedStyle(element).backgroundImage);
+  await login(page);
+  const banner = page.locator('.qa-overview-banner');
+  const art = page.locator('.qa-banner-art linearGradient stop').first();
+  const logo = page.locator('.qa-aside .qa-brand-mark stop').last();
+  await expect(banner).toBeVisible();
+  await expect(logo).toHaveCSS('stop-color', 'rgb(36, 94, 234)');
+  const blueBanner = await banner.evaluate((element) => getComputedStyle(element).backgroundImage);
+  const blueArt = await art.evaluate((element) => getComputedStyle(element).stopColor);
+
+  await openPage(page, '界面偏好');
+  const primary = page.locator('.qa-theme-preview .ant-btn-primary');
+  const tag = page.locator('.qa-theme-preview .qa-brand-tag');
+  await page.getByRole('button', { name: '暮云紫' }).click();
+  await expect(primary).toHaveCSS('background-color', 'rgb(117, 71, 221)');
+  await expect(tag).toHaveCSS('color', 'rgb(117, 71, 221)');
+  await expect(logo).toHaveCSS('stop-color', 'rgb(117, 71, 221)');
+  await openPage(page, '运营概览');
+  await expect(banner).toBeVisible();
+  await expect(banner).not.toHaveCSS('background-image', blueBanner);
+  await expect(banner).not.toHaveCSS('background-image', 'none');
+  await expect(art).not.toHaveCSS('stop-color', blueArt);
+
+  await openPage(page, '界面偏好');
+  await page.getByText('深色', { exact: true }).click();
+  await openPage(page, '用户管理');
+  const edit = page.getByRole('button', { name: '编辑 林佳' });
+  const violetLink = await edit.evaluate((element) => getComputedStyle(element).color);
+  await openPage(page, '界面偏好');
+  await page.getByRole('button', { name: '松石青' }).click();
+  await expect(tag).toHaveCSS('color', 'rgb(146, 198, 194)');
+  await openPage(page, '用户管理');
+  await expect(edit).not.toHaveCSS('color', violetLink);
+  const tealLink = await edit.evaluate((element) => getComputedStyle(element).color);
+
+  await page.reload();
+  await expect(page.locator('html')).toHaveAttribute('data-qa-theme', 'dark');
+  await expect(edit).toHaveCSS('color', tealLink);
+  await expect(logo).toHaveCSS('stop-color', 'rgb(8, 126, 117)');
+  await logout(page);
+  await expect(loginAside).not.toHaveCSS('background-image', blueLogin);
+  await expect(loginAside).not.toHaveCSS('background-image', 'none');
+  await login(page);
+  await openPage(page, '界面偏好');
+  await page.getByRole('button', { name: '恢复默认' }).click();
+  await expect(primary).toHaveCSS('background-color', 'rgb(36, 94, 234)');
+  await expect(logo).toHaveCSS('stop-color', 'rgb(36, 94, 234)');
+});
+
 test('小屏导航、主题偏好和个人待办持久化', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');

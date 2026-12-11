@@ -46,7 +46,7 @@ export default function WorkspacePage() {
       <section className="qa-panel qa-workspace-profile">
         <Avatar className="qa-avatar" size={58}>{Array.from(user.name)[0] ?? 'Q'}</Avatar>
         <div><h2>{user.name}的工作台</h2><p>{user.email}</p></div>
-        <Tag color="blue" variant="filled">{role.name}</Tag>
+        <Tag className="qa-brand-tag" variant="filled">{role.name}</Tag>
       </section>
       <div className="qa-overview-grid">
         <section className="qa-panel qa-task-panel">

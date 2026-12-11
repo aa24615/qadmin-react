@@ -2,17 +2,17 @@
 .qa-login-aside {
   position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column;
   padding: clamp(24px, 4vw, 65px); color: #fff;
-  background: radial-gradient(ellipse at 82% 72%, #174eae 0%, transparent 58%), linear-gradient(147deg, #0b1c3e, #112e69 68%, #123a89);
+  background: radial-gradient(ellipse at 82% 72%, var(--qa-brand-base) 0%, transparent 58%), linear-gradient(147deg, var(--qa-brand-depth), var(--qa-brand-base));
 }
-.qa-login-aside::after { content: ''; position: absolute; inset: 0; z-index: -1; opacity: .31; background-image: linear-gradient(#79adf028 1px, transparent 1px), linear-gradient(90deg, #79adf028 1px, transparent 1px); background-size: 46px 46px; mask-image: linear-gradient(145deg, #000, transparent 69%); }
+.qa-login-aside::after { content: ''; position: absolute; inset: 0; z-index: -1; opacity: .15; background-image: linear-gradient(var(--qa-brand-line) 1px, transparent 1px), linear-gradient(90deg, var(--qa-brand-line) 1px, transparent 1px); background-size: 46px 46px; mask-image: linear-gradient(145deg, #000, transparent 69%); }
 .qa-login-brand, .qa-login-pitch, .qa-login-aside-caption { position: relative; z-index: 1; }
 .qa-login-aside .qa-brand { color: #f5faff; }
-.qa-login-aside .qa-brand-text > span { color: #b7cdee; }
+.qa-login-aside .qa-brand-text > span { color: var(--qa-brand-wash); }
 .qa-login-pitch { padding-top: clamp(48px, 10vh, 108px); max-width: 470px; }
 .qa-login-pitch h1 { font-size: clamp(31px, 4.1vw, 58px); margin: 15px 0 15px; line-height: 1.15; font-weight: 750; letter-spacing: -.042em; color: #fff; }
-.qa-login-pitch p { margin: 0; max-width: 340px; line-height: 1.8; color: #c1d9fa; font-size: 15px; }
+.qa-login-pitch p { margin: 0; max-width: 340px; line-height: 1.8; color: var(--qa-brand-wash); font-size: 15px; }
 .qa-login-art { position: absolute; z-index: -1; width: min(112%, 780px); right: -5%; bottom: 4%; }
-.qa-login-aside-caption { display: flex; width: max-content; align-items: center; gap: 8px; margin-top: auto; padding-top: 250px; font-size: 10px; font-weight: 660; letter-spacing: .18em; color: #bfdaff; }
+.qa-login-aside-caption { display: flex; width: max-content; align-items: center; gap: 8px; margin-top: auto; padding-top: 250px; font-size: 10px; font-weight: 660; letter-spacing: .18em; color: var(--qa-brand-wash); }
 .qa-login-aside-caption > span { width: 5px; height: 5px; }
 .qa-login-main { display: grid; place-items: center; position: relative; padding: 46px 30px 56px; }
 .qa-login-form-wrap { width: min(100%, 385px); }
@@ -30,18 +30,18 @@
 
 .qa-overview-banner {
   min-height: 189px; position: relative; isolation: isolate; overflow: hidden; border-radius: 16px;
-  background: radial-gradient(ellipse at 83% 70%, #2260c9 0%, transparent 59%), linear-gradient(105deg, #102750, #163d86 67%, #164299);
-  color: white; box-shadow: 0 8px 18px #204a9a16;
+  background: radial-gradient(ellipse at 83% 70%, var(--qa-brand-glow) 0%, transparent 59%), linear-gradient(105deg, var(--qa-brand-depth), var(--qa-brand-base));
+  color: white; box-shadow: 0 8px 18px color-mix(in srgb, var(--qa-accent) 15%, transparent);
 }
 .qa-banner-art { position: absolute; width: min(58%, 625px); height: auto; top: 50%; right: 0; transform: translateY(-50%); z-index: -1; }
 .qa-banner-copy { position: relative; width: max-content; max-width: 100%; padding: 23px 26px; }
-.qa-banner-copy .qa-overline { padding: 3px 8px; border: 1px solid #d5e8ff40; border-radius: 5px; background: #d3ebff12; }
+.qa-banner-copy .qa-overline { padding: 3px 8px; border: 1px solid #ffffff40; border-radius: 5px; background: #ffffff12; }
 .qa-banner-copy .qa-overline span { width: 5px; height: 5px; }
 .qa-banner-copy h2 { margin: 8px 0 0; font-size: clamp(24px, 2.8vw, 34px); font-weight: 760; line-height: 1.22; letter-spacing: -.025em; color: #fff; overflow-wrap: anywhere; }
-.qa-banner-copy p { margin: 8px 0 14px; color: #dceaff; font-size: 13px; overflow-wrap: anywhere; }
-.qa-banner-link { display: inline-flex; gap: 7px; align-items: center; padding: 6px 10px; border-radius: 7px; color: #fff; background: #e6f4ff20; border: 1px solid #d7edff4d; text-decoration: none; font-size: 12px; font-weight: 650; }
-.qa-banner-link:hover { color: #fff; background: #e6f4ff35; }
-.qa-banner-date { position: absolute; bottom: 16px; right: 17px; color: #deedff; background: #132d5f80; padding: 5px 8px; border-radius: 6px; font-size: 10px; }
+.qa-banner-copy p { margin: 8px 0 14px; color: var(--qa-brand-wash); font-size: 13px; overflow-wrap: anywhere; }
+.qa-banner-link { display: inline-flex; gap: 7px; align-items: center; padding: 6px 10px; border-radius: 7px; color: #fff; background: #ffffff20; border: 1px solid #ffffff4d; text-decoration: none; font-size: 12px; font-weight: 650; }
+.qa-banner-link:hover { color: #fff; background: #ffffff35; }
+.qa-banner-date { position: absolute; bottom: 16px; right: 17px; color: var(--qa-brand-wash); background: color-mix(in srgb, var(--qa-brand-depth) 63%, transparent); padding: 5px 8px; border-radius: 6px; font-size: 10px; }
 
 .qa-metric-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
 .qa-metric { padding: 14px 16px; min-height: 119px; }
@@ -128,7 +128,7 @@
 .qa-palette-button { display: flex; align-items: center; gap: 7px; padding: 6px 8px; border-radius: 8px; border: 1px solid var(--qa-border); background: var(--qa-panel); color: var(--qa-text-soft); font-size: 12px; }
 .qa-palette-button[aria-pressed="true"] { border-color: var(--qa-accent); background: var(--qa-tint); color: var(--qa-accent-text); }
 .qa-palette-swatch { display: grid; place-items: center; width: 20px; height: 20px; border-radius: 5px; color: #fff; }
-.qa-theme-preview { display: flex; align-items: center; justify-content: space-between; margin-top: 14px; padding: 9px; border-radius: 8px; background: var(--qa-surface); }
+.qa-theme-preview { display: flex; align-items: center; justify-content: space-between; margin-top: 14px; padding: 9px; border-radius: 8px; border: 1px solid color-mix(in srgb, var(--qa-accent) 24%, var(--qa-border)); background: var(--qa-tint); }
 
 @media (max-width: 1150px) {
   .qa-preferences-panel:first-child .qa-preference-row { flex-wrap: wrap; }
