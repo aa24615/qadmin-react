@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="brand/mark.svg" width="64" alt="QAdmin 标志" />
+</p>
+
 # 扩展业务模块
 
 ## 添加新页面

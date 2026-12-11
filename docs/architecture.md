@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="brand/mark.svg" width="64" alt="QAdmin 标志" />
+</p>
+
 # 项目架构与路由
 
 QAdmin 是一个单应用 SPA。React Router 管理页面与深链接；Ant Design 提供界面组件；TanStack Query 管理会话和接口数据。Vite 构建静态文件，TypeScript 描述页面配置和接口契约。

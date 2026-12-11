@@ -1,51 +1,65 @@
-# QAdmin 后台管理
+<p align="center">
+  <img src="docs/brand/mark.svg" width="88" alt="QAdmin 标志" />
+</p>
 
-QAdmin 是一套基于 React、TypeScript、Ant Design 和 Vite 的中文后台管理前端框架。包含权限与管理基础设施、可交互的业务场景，以及无需后端即可运行的本地演示。
+<p align="center">
+  <strong>QAdmin 后台管理</strong><br />
+  中文管理前端 · React · Ant Design
+</p>
 
-![登录页](docs/images/login.png)
+![QAdmin 封面](docs/images/cover.png)
 
-![运营概览](docs/images/overview.png)
+QAdmin 把登录、菜单、权限、审批、组织和运维放在同一套界面里。默认不需要后端：浏览器里就有三套身份、一批成员和一条可以走完的申请。接上自己的服务后，用户、角色、日志和指标仍走同一批页面。
 
-![管理中心](docs/images/management.png)
+## 从这里进入
 
-更多页面见[场景手册中的界面截图](docs/scenarios.md#界面截图)。
-
-## 快速启动
-
-需要 Node.js 20.19+（20.x）或 22.12+，以及 pnpm 10。在项目根目录执行：
-
-```bash
-pnpm install --frozen-lockfile
-pnpm dev
-```
-
-打开 [http://127.0.0.1:5173](http://127.0.0.1:5173)。本地演示密码为 `qadmin123`，登录页可直接选择身份：
-
-| 账号 | 默认管理权限 |
+| 如果你要 | 打开 |
 | --- | --- |
-| `admin` | 用户、角色、审批、组织、公告、会话和维护 |
-| `operator` | 只读用户和日志，可处理他人的申请 |
-| `viewer` | 提交自己的申请并查看公告 |
+| 看界面分区和每张截图在说明什么 | [使用手册](docs/guide.md) |
+| 五分钟跑起来，并处理打不开、端口和登录问题 | [启动与故障排查](docs/getting-started.md) |
+| 按路径查页面能做什么、演示数据存在哪里 | [页面与场景手册](docs/scenarios.md) |
+| 增加一个模块、一张表或一个权限码 | [扩展业务模块](docs/development.md) |
+| 让后端接上会话、成员和扩展管理接口 | [HTTP API 契约](docs/api.md) |
 
-三个身份都可试用运营概览、个人功能和各自的本地业务示例。要接入自己的服务，将 `.env.local` 中的 `VITE_API_BASE_URL` 设为后端地址或同源 `/api`；真实模式会隐藏本地业务示例。
+完整目录在[开发文档](docs/README.md)。
 
-## 页面与功能
+## 界面
 
-| 场景 | 内置功能 |
-| --- | --- |
-| 工作空间 | 仪表盘、日报筛选与钻取、CSV 导出、个人待办 |
-| 工单流程 | 列表与批量操作、动态详情、状态看板、日程、分步申请与草稿、CSV 校验与导入 |
-| 管理流程 | 申请草稿与审批、定向公告、部门岗位、菜单配置、在线会话、登录日志、监控和维护任务 |
-| 系统管理 | 用户、角色权限、操作日志、菜单目录 |
-| 数据与内容 | 部门树、数据字典、系统参数、文件中心、消息通知 |
-| 框架与交互 | 登录、403/404、权限菜单、多标签、全局搜索、适配移动端、可持久化主题布局与状态反馈示例 |
+登录页左侧是品牌区，右侧直接选身份。进入后，左侧按工作空间、业务、审批、系统、内容和运维分组；顶部保留搜索、公告入口、主题和账户菜单。
 
-## 文档
+![登录页：左侧品牌区，右侧可选择管理员、运营员或访客](docs/images/login.png)
 
-- [开发文档总览](docs/README.md) · [启动与故障排查](docs/getting-started.md)
-- [项目架构与路由](docs/architecture.md) · [扩展业务模块](docs/development.md)
-- [页面与场景手册](docs/scenarios.md) · [会话与权限](docs/permissions.md)
-- [HTTP API 契约](docs/api.md) · [测试与部署](docs/testing-deployment.md)
-- [贡献指南](CONTRIBUTING.md) · [安全报告](SECURITY.md) · [变更日志](CHANGELOG.md)
+运营概览把访问量、成员、请求成功率和来源放在同一屏。图表下方可以继续看到最近动态和当前身份能打开的入口。
 
-QAdmin 采用 [MIT 许可](LICENSE)。演示账号和浏览器内的数据仅用于本地试用，真实服务须独立实现鉴权和业务数据存储。
+![运营概览：指标、趋势和来源](docs/images/overview.png)
+
+管理中心是后半套能力的目录：待审批、未读公告、有效会话，以及当前角色真正能点开的功能。
+
+![管理中心：状态数字和功能入口](docs/images/management.png)
+
+## 三套演示身份
+
+密码都是 `qadmin123`。登录页上的「管理员」「运营员」「访客」会填入对应账号。
+
+| 账号 | 姓名 | 能做的事 |
+| --- | --- | --- |
+| `admin` | 管理员 | 用户、角色、审批、公告、组织岗位、菜单、会话、监控和维护 |
+| `operator` | 林晓 | 查看用户和日志，审批别人提交的申请；不能改角色，也不能改自己的权限范围之外的账号 |
+| `viewer` | 陈一诺 | 看概览和工作台，提交自己的申请，阅读发给自己的公告 |
+
+停用账号不能登录。新建并启用的演示用户也使用这组密码，权限来自分配给它的角色。
+
+## 工作区
+
+| 分组 | 代表页面 | 数据从哪里来 |
+| --- | --- | --- |
+| 工作空间 | `/overview`、`/reports`、`/workspace` | 指标走统一接口；个人待办只留在当前浏览器 |
+| 业务场景 | `/service/tickets`、`/service/board`、`/service/request` | 仅本地演示。HTTP 模式不注册这些路由 |
+| 审批流程 | `/workflow/requests`、`/workflow/review` | 演示模式内置；HTTP 模式要设置 `VITE_API_MANAGEMENT=true` |
+| 系统管理 | `/system/users`、`/system/roles`、`/system/organization` | 用户和角色走统一接口；部门和岗位属于扩展管理接口 |
+| 安全运维 | `/system/sessions`、`/operations/health`、`/operations/jobs` | 扩展管理接口。结束会话后，下一次请求会要求重新登录 |
+| 个人 | `/profile`、`/preferences` | 资料走管理接口；主题和布局保存在这台浏览器 |
+
+## 许可
+
+QAdmin 使用 [MIT 许可](LICENSE)。演示账号、本地日志和浏览器里的文件只用于试用。接入真实服务后，认证、授权和数据保存由服务端负责。

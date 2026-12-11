@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="brand/mark.svg" width="64" alt="QAdmin 标志" />
+</p>
+
 # HTTP API 契约
 
 在 `.env.local` 设置 `VITE_API_BASE_URL` 后，[HTTP 适配器](../src/api/http.ts) 会用该地址作为 API 前缀。使用相对 `/api` 时，下面的 `/auth/session` 对应浏览器请求 `/api/auth/session`。不设置则使用统一契约的[本地演示适配器](../src/api/demo.ts)。

@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="brand/mark.svg" width="64" alt="QAdmin 标志" />
+</p>
+
 # 测试与部署
 
 ## 本地验证

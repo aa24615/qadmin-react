@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+  <title>QAdmin</title>
+  <defs>
+    <linearGradient id="qadmin-plate" x2="1" y2="1">
+      <stop stop-color="#266480"/>
+      <stop offset="1" stop-color="#12584e"/>
+    </linearGradient>
+    <g id="qadmin-symbol">
+      <path d="M20 10.5h8l9.5 9.5v8l-3.9 3.9-4.1-4.1 2-2v-3.5l-5.8-5.8h-3.4l-5.8 5.8v3.4l5.8 5.8H26l5.9 5.9-3.9.1h-8L10.5 28v-8z" fill="#f8fcff"/>
+      <path d="m25.1 24.9 13.9 5.25-5.5 2.65-2.8 5.8z" fill="#8df6da"/>
+    </g>
+  </defs>
+  <rect x="1" y="1" width="46" height="46" rx="13" fill="url(#qadmin-plate)"/>
+  <use href="#qadmin-symbol"/>
+</svg>

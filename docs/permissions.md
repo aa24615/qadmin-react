@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="brand/mark.svg" width="64" alt="QAdmin 标志" />
+</p>
+
 # 会话与权限
 
 QAdmin 将会话、页面访问和操作权限分别校验。同一个权限码用于模块配置和操作入口。
