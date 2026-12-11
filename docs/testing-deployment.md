@@ -63,6 +63,16 @@ server {
 
 本地开发使用 `/api` 时，可以在 [Vite 配置](../vite.config.ts) 的 `server` 下添加 `proxy: { '/api': { target: 'http://127.0.0.1:8080', changeOrigin: true, rewrite: (path) => path.replace(/^\/api/, '') } }`。这只在开发服务生效，生产仍由站点代理完成。
 
+## 发布 GitHub Pages 演示站
+
+公开演示仓库是 [aa24615/qadmin-react](https://github.com/aa24615/qadmin-react)。站点地址是 <https://aa24615.github.io/qadmin-react/>。
+
+[`.github/workflows/pages.yml`](../.github/workflows/pages.yml) 在 `main` 每次推送时运行，也可以在 GitHub 的 Actions 页手动启动。它安装依赖、跑单元测试，再用 Pages 给出的子路径构建。构建时不设置 `VITE_API_BASE_URL`，因此线上是浏览器里的演示数据，不连接业务后端。
+
+产物会复制一份 `404.html`，这样刷新 `/system/users` 这类深链接时，GitHub Pages 仍能把应用交回前端路由。静态资源走正常路径，不会把缺失文件回退成页面。
+
+Pages 的发布来源需要选「GitHub Actions」。第一次成功的工作流会给出 `github-pages` 环境地址。
+
 ## 部署到子目录
 
 如果地址以 `/ops/` 开头，执行 `pnpm typecheck && pnpm exec vite build --base=/ops/`，将产物挂到 `/ops/`，SPA 回退到 `/ops/index.html`。前端路由使用 Vite 的 `BASE_URL` 作为 basename；`VITE_API_BASE_URL` 单独决定接口前缀，不随页面前缀变更。
