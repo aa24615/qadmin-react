@@ -2,6 +2,36 @@
 
 控制台包含管理工作流和本地业务示例。带「演示」的工单、文件和示例数据只在本地演示模式出现；管理流程在演示模式可用，HTTP 模式需设置 `VITE_API_MANAGEMENT=true`。
 
+## 界面截图
+
+以下截图来自本地演示的管理员账号，视口为 1440×900。
+
+### 工作空间
+
+![运营概览](images/overview.png)
+
+![运营报表](images/reports.png)
+
+### 业务场景
+
+![工单看板](images/board.png)
+
+### 系统与权限
+
+![用户管理](images/users.png)
+
+![角色权限](images/roles.png)
+
+![成员组织](images/organization.png)
+
+### 审批与偏好
+
+![审批管理](images/review.png)
+
+![管理中心](images/management.png)
+
+![界面偏好](images/preferences.png)
+
 | 路径 | 页面 | 使用方式 |
 | --- | --- | --- |
 | `/overview` | 运营概览 | 切换 7/30 天。看访问趋势、来源分布与成员指标，授权后可查看最近审计 |

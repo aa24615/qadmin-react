@@ -2,6 +2,14 @@
 
 QAdmin 是一套基于 React、TypeScript、Ant Design 和 Vite 的中文后台管理前端框架。包含权限与管理基础设施、可交互的业务场景，以及无需后端即可运行的本地演示。
 
+![登录页](docs/images/login.png)
+
+![运营概览](docs/images/overview.png)
+
+![管理中心](docs/images/management.png)
+
+更多页面见[场景手册中的界面截图](docs/scenarios.md#界面截图)。
+
 ## 快速启动
 
 需要 Node.js 20.19+（20.x）或 22.12+，以及 pnpm 10。在项目根目录执行：
