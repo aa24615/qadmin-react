@@ -1,5 +1,7 @@
 import { useId } from 'react';
 
+const qadminSymbol = `${import.meta.env.BASE_URL}qadmin.svg#qadmin-symbol`;
+
 export function Brand({ compact = false }: { compact?: boolean }) {
   const gradient = useId();
   return (
@@ -12,8 +14,7 @@ export function Brand({ compact = false }: { compact?: boolean }) {
           </linearGradient>
         </defs>
         <rect x="1" y="1" width="46" height="46" rx="13" fill={`url(#${gradient})`} />
-        <path d="M25 12a12 12 0 1 0 7.1 21.7L37 38l4-4.2-5.1-4.4A12 12 0 0 0 25 12Zm0 5.5a6.5 6.5 0 1 1 0 13 6.5 6.5 0 0 1 0-13Z" fill="#fff" transform="translate(-2 -1)" />
-        <path d="m31 28 7 6-4 4-7-6z" fill="var(--qa-brand-wash)" transform="translate(-1 -1)" />
+        <use href={qadminSymbol} />
       </svg>
       {!compact && (
         <span className="qa-brand-text">
@@ -58,8 +59,7 @@ export function OrbitArt({ className }: { className?: string }) {
       <path d="m276 183 55 31v65l-55-31z" fill="var(--qa-brand-lift)" fillOpacity=".25" stroke="var(--qa-brand-line)" strokeOpacity=".45" />
       <path d="m285 198 47 26v14l-13-7v30l-11-6v-30l-23-13Z" fill="var(--qa-brand-wash)" fillOpacity=".18" />
       <g transform="matrix(.79 -.43 0 1 373 216)">
-        <circle cx="24" cy="19" r="18" stroke="var(--qa-brand-wash)" strokeWidth="9" />
-        <path d="m28 24 16 15" stroke="#80f4e3" strokeWidth="9" strokeLinecap="round" />
+        <use href={qadminSymbol} transform="translate(0 -5)" />
       </g>
       <path d="M121 257h55l37-21m262-68 31-18h40m-41 136 32 17h45M185 103l48 26" stroke="var(--qa-brand-line)" strokeOpacity=".65" strokeDasharray="3 6" />
       <circle cx="121" cy="257" r="4" fill="var(--qa-brand-line)" />
